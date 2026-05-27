@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Fluid typography magic - scales up the ENTIRE UI proportionately on massive ultra-wide screens */
+    font-size: max(16px, 1.1vw);
+  }
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Premium Utilities */
+.glass {
+  @apply bg-white/80 backdrop-blur-lg border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+}
+
+.glass-dark {
+  @apply bg-slate-900/80 backdrop-blur-lg border border-slate-700/50 shadow-[0_8px_30px_rgb(0,0,0,0.12)];
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600;
+}
+
+.text-gradient-light {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 to-purple-300;
+}
+
+.card-hover {
+  @apply transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl hover:border-indigo-100;
+}
+
+/* Hero Section */
+.hero-gradient {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+/* Hero Images */
+.hero-image-container {
+  @apply relative rounded-3xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-700 ring-1 ring-white/10;
+}
+
+.hero-image {
+  @apply w-full h-[500px] object-cover;
+}
+
+.hero-image-overlay {
+  @apply absolute inset-0 bg-gradient-to-tr from-indigo-900/40 via-transparent to-transparent mix-blend-overlay;
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply px-4 py-2 bg-slate-900 text-white font-medium rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-white text-slate-700 font-medium rounded-xl hover:bg-slate-50 border border-slate-200 transition-all duration-300 shadow-sm hover:shadow-md active:scale-95;
+}
+
+.btn-premium {
+  @apply px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 shadow-[0_4px_14px_0_rgb(79,70,229,0.39)] hover:shadow-[0_6px_20px_rgb(79,70,229,0.23)] hover:-translate-y-0.5 active:scale-95;
+}
+
+.btn-hero-primary {
+  @apply px-8 py-4 bg-white text-slate-900 font-bold rounded-2xl hover:bg-indigo-50 transition-all duration-300 shadow-[0_8px_30px_rgb(255,255,255,0.12)] hover:shadow-[0_8px_30px_rgb(255,255,255,0.2)] hover:-translate-y-1 active:scale-95;
+}
+
+.btn-hero-secondary {
+  @apply px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold rounded-2xl hover:bg-white/20 transition-all duration-300 hover:-translate-y-1 active:scale-95;
+}
+
+.btn-cta {
+  @apply px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-2xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 shadow-[0_8px_30px_rgb(79,70,229,0.3)] hover:shadow-[0_8px_30px_rgb(79,70,229,0.5)] hover:-translate-y-1 active:scale-95;
+}
+
+/* Feature Cards */
+.feature-card {
+  @apply glass rounded-3xl p-8 hover:shadow-[0_20px_50px_rgb(0,0,0,0.07)] transition-all duration-500 transform hover:-translate-y-2 border border-white/60;
+}
+
+.feature-image-container {
+  @apply relative rounded-2xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow duration-500;
+}
+
+.feature-image {
+  @apply w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110;
+}
+
+.feature-icon-overlay {
+  @apply absolute top-4 right-4 w-12 h-12 bg-white/90 backdrop-blur shadow-sm rounded-2xl flex items-center justify-center text-indigo-600;
+}
+
+/* Stats */
+.stat-item {
+  @apply p-6 rounded-2xl hover:bg-white/50 transition-colors duration-300;
+}
+
+/* Logo Styles */
+.logo-container {
+  @apply transition-all duration-300 hover:scale-105;
+}
+
+.logo-icon {
+  @apply transition-transform duration-500 hover:rotate-12;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-gradient {
+    padding: 4rem 1rem;
+  }
+
+  .hero-image {
+    @apply h-64;
+  }
+
+  .feature-card {
+    margin-bottom: 2rem;
+  }
+
+  .feature-image {
+    @apply h-40;
+  }
+}
